@@ -153,7 +153,7 @@ window.SITE_I18N = {
     toolsLabel: './tools --free · 05',
     toolsTitle: 'Tarayıcı İçi Araçlar',
     toolsSub: 'Kayıt yok. Kurulum yok. Aç, kullan, indir — tamamı istemci tarafında çalışan 11 açık araç.',
-    toolFilterAll: 'Tümü (11)',
+    toolFilterAll: 'Tümü (12)',
     toolFilterStudio: 'Stüdyo & Tasarım',
     toolFilterBiz: 'İş & Üretim',
     toolFilterDev: 'Metin & Geliştirici',
@@ -177,6 +177,8 @@ window.SITE_I18N = {
     toolCvName: 'CV Oluşturucu',
     toolExamName: 'Sınav Kağıdı',
     toolTemplateName: 'Dodoyla Eğlence · YA DA Stüdyosu',
+    toolCssName: 'CSS Eğitici & Canlı Laboratuvar',
+    toolCss: 'A’dan Z’ye interaktif CSS rehberi: 16 ders, Box Model, Flexbox, Grid, Transform laboratuvarları, canlı kod editörü ve mini quizler.',
 
     /* YouTube */
     ytLabel: 'watch -n 1 · 06',
@@ -377,7 +379,7 @@ window.SITE_I18N = {
     toolsLabel: './tools --free · 05',
     toolsTitle: 'Browser Tools Suite',
     toolsSub: 'No sign-up. No install. Open, use, download — 11 client-side tools running right in your browser.',
-    toolFilterAll: 'All (11)',
+    toolFilterAll: 'All (12)',
     toolFilterStudio: 'Studio & Design',
     toolFilterBiz: 'Business & Ops',
     toolFilterDev: 'Text & Dev',
@@ -401,6 +403,8 @@ window.SITE_I18N = {
     toolCvName: 'CV Builder',
     toolExamName: 'Exam Paper',
     toolTemplateName: 'Dodoyla Eğlence · OR Studio',
+    toolCssName: 'CSS Interactive Guide & Lab',
+    toolCss: 'Complete A-to-Z CSS course with 16 lessons, live Box Model, Flexbox, Grid & Transform labs, editable CSS playground, and quizzes.',
 
     /* YouTube */
     ytLabel: 'watch -n 1 · 06',

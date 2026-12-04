@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Eğitici &amp; Canlı Laboratuvar — A'dan Z'ye İnteraktif CSS Rehberi | Doğuş İpeksaç</title>
+  <meta name="description" content="Sıfırdan ileri seviyeye Türkçe CSS eğitici: Seçiciler, Specificity, Box Model, Flexbox, CSS Grid, Responsive & Container Queries, Animasyonlar ve canlı CSS Playground." />
+  <link rel="canonical" href="https://dogusipeksac.com/css/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%237c3aed'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='22'>CSS</text></svg>" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta property="og:title" content="CSS Eğitici &amp; Canlı Laboratuvar — Doğuş İpeksaç" />
+  <meta property="og:description" content="16 kapsamlı ders, 5 görsel CSS laboratuvarı, canlı kod editörü ve bilgi testleriyle modern CSS’i uygulamalı öğren." />
+  <meta property="og:url" content="https://dogusipeksac.com/css/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Müfredat menüsünü aç">☰</button>
+      <a href="/" class="brand">
+        <span>dogusipeksac</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-badge">CSS EĞİTİCİ</span>
+      </a>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="progress-pill" title="Tamamlanan ders ilerlemesi">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0 / 16 (%0)</span>
+      </div>
+      <button type="button" class="tb-btn" id="cheatBtn">📋 <span class="hide-sm">Hızlı Özet</span></button>
+      <button type="button" class="tb-btn" id="themeBtn" aria-label="Tema değiştir">☀️</button>
+      <a href="/" class="tb-btn">← <span class="hide-sm">Ana Sayfa</span></a>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Curriculum Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="CSS Müfredatı">
+      <div class="sidebar-search">
+        <input type="search" id="lessonSearch" placeholder="Konu ara (Flexbox, Grid, :has)..." aria-label="Derslerde ara" />
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- Main Lesson Workspace -->
+    <main class="main" id="lessonMain"></main>
+  </div>
+
+  <!-- Cheat Sheet Modal -->
+  <div class="modal-backdrop" id="cheatModal" role="dialog" aria-modal="true" aria-labelledby="cheatTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="cheatTitle" style="font-family:var(--display);font-size:1.3rem;">📋 CSS Hızlı Başvuru Özeti (Cheat Sheet)</h2>
+        <button type="button" class="tb-btn" id="cheatClose">✕ Kapat</button>
+      </div>
+      <p style="color:var(--text2);font-size:0.88rem;">Günlük geliştirmede en çok kullanılan modern CSS özellikleri tek ekranda:</p>
+      <div class="cheat-grid" id="cheatGrid"></div>
+    </div>
+  </div>
+
+  <script src="/css/curriculum.js"></script>
+  <script src="/css/app.js"></script>
+</body>
+</html>
