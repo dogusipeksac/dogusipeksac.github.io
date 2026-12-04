@@ -1,5 +1,6 @@
 /* ==========================================================================
    FULL-STACK AKADEMİ — UYGULAMA MOTORU (/fullstack/app.js)
+   22 Ders · 8 Modül · 8 Canlı Laboratuvar · Tüm Müfredat Görünümü
    ========================================================================== */
 (function () {
   'use strict';
@@ -42,6 +43,20 @@
     if (sidebarOverlay) sidebarOverlay.classList.remove('open');
   }
 
+  function getSearchHaystack(lesson) {
+    var parts = [lesson.title, lesson.module, lesson.lead];
+    if (lesson.why) {
+      lesson.why.forEach(function (w) { parts.push(w.k, w.v); });
+    }
+    if (lesson.sections) {
+      lesson.sections.forEach(function (s) {
+        parts.push(s.heading || '');
+        if (s.code && s.code.title) parts.push(s.code.title);
+      });
+    }
+    return parts.join(' ').toLowerCase();
+  }
+
   function renderSidebar() {
     if (!sidebarNav) return;
     var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
@@ -50,8 +65,7 @@
 
     LESSONS.forEach(function (lesson, idx) {
       if (activeTrack !== 'all' && lesson.track !== activeTrack) return;
-      var hay = (lesson.title + ' ' + lesson.module + ' ' + lesson.lead).toLowerCase();
-      if (q && hay.indexOf(q) === -1) return;
+      if (q && getSearchHaystack(lesson).indexOf(q) === -1) return;
       if (!groups[lesson.module]) {
         groups[lesson.module] = { color: lesson.trackColor, items: [] };
         order.push(lesson.module);
@@ -70,34 +84,96 @@
         var l = entry.lesson;
         var num = String(entry.idx + 1).padStart(2, '0');
         var cls = 'nav-lesson' + (l.id === currentId ? ' active' : '') + (doneSet.has(l.id) ? ' done' : '');
+        var labTag = l.labType ? ' <span title="Canlı Laboratuvar" style="opacity:0.85;">🧪</span>' : '';
         return '<button type="button" class="' + cls + '" data-lesson-id="' + l.id + '">' +
           '<span class="nav-lesson-left"><span class="nav-lesson-num">' + num + '</span>' +
-          '<span class="nav-lesson-label">' + l.title + '</span></span>' +
+          '<span class="nav-lesson-label">' + esc(l.title.replace(/^\d+\.\s*/, '')) + labTag + '</span></span>' +
           '<span class="nav-check">✓</span></button>';
       }).join('');
-      return '<div class="nav-module"><div class="nav-module-title"><span class="mod-dot" style="background:' + grp.color + '"></span>' + modName + '</div>' + items + '</div>';
+      return '<div class="nav-module"><div class="nav-module-title"><span class="mod-dot" style="background:' + grp.color + '"></span>' + esc(modName) + '</div>' + items + '</div>';
     }).join('');
   }
 
   function buildRoadmapBanner() {
     return '' +
       '<section class="roadmap-banner">' +
-        '<span class="meta-chip" style="color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--border));">KURUMSAL FULL-STACK YOL HARİTASI · 7 AŞAMA</span>' +
+        '<span class="meta-chip" style="color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,var(--border));">KURUMSAL FULL-STACK YOL HARİTASI · 8 MODÜL · 22 DERS · 8 CANLI LAB</span>' +
         '<h1>C#’tan Angular’a: Uçtan Uca Full-Stack Geliştirici Akademisi</h1>' +
-        '<p>Şirket eğitim sıranla birebir uyumlu: Tek bir gerçek proje (<strong>TaskFlow Pro</strong>) üzerinden her teknolojinin ne işe yaradığını, nasıl kodlandığını ve birbirine nasıl bağlandığını canlı laboratuvarlarla öğren.</p>' +
+        '<p>Şirket eğitim sıranla birebir uyumlu: Tek bir gerçek proje (<strong>TaskFlow Pro</strong>) üzerinden her teknolojinin ne işe yaradığını, kodun satır satır nasıl çalıştığını, sık yapılan hataları ve katmanların birbirine nasıl bağlandığını canlı laboratuvarlarla öğren.</p>' +
         '<div class="flow-strip">' +
-          '<button type="button" class="flow-step" data-jump="csharp-basics-oop"><span class="mod-dot" style="background:var(--t-cs)"></span>1. C#</button><span class="flow-arrow">→</span>' +
+          '<button type="button" class="flow-step" data-jump="csharp-basics-memory"><span class="mod-dot" style="background:var(--t-cs)"></span>1. C#</button><span class="flow-arrow">→</span>' +
           '<button type="button" class="flow-step" data-jump="aspnet-webapi-rest"><span class="mod-dot" style="background:var(--t-api)"></span>2. ASP.NET Web API</button><span class="flow-arrow">→</span>' +
           '<button type="button" class="flow-step" data-jump="aspnet-mvc-razor"><span class="mod-dot" style="background:var(--t-mvc)"></span>3. ASP.NET MVC</button><span class="flow-arrow">→</span>' +
           '<button type="button" class="flow-step" data-jump="web-html-semantic"><span class="mod-dot" style="background:var(--t-web)"></span>4. HTML &amp; CSS</button><span class="flow-arrow">→</span>' +
           '<button type="button" class="flow-step" data-jump="ts-fundamentals"><span class="mod-dot" style="background:var(--t-ts)"></span>5. TypeScript</button><span class="flow-arrow">→</span>' +
-          '<button type="button" class="flow-step" data-jump="angular-components-binding"><span class="mod-dot" style="background:var(--t-ng)"></span>6. Angular</button><span class="flow-arrow">→</span>' +
-          '<button type="button" class="flow-step" data-jump="capstone-live"><span class="mod-dot" style="background:var(--t-cap)"></span>7. Canlı Proje 🚀</button>' +
+          '<button type="button" class="flow-step" data-jump="angular-anatomy-binding"><span class="mod-dot" style="background:var(--t-ng)"></span>6. Angular</button><span class="flow-arrow">→</span>' +
+          '<button type="button" class="flow-step" data-jump="ops-sql-fundamentals"><span class="mod-dot" style="background:var(--t-ops)"></span>7. SQL &amp; Deploy</button><span class="flow-arrow">→</span>' +
+          '<button type="button" class="flow-step" data-jump="capstone-live"><span class="mod-dot" style="background:var(--t-cap)"></span>8. Canlı Proje 🚀</button>' +
         '</div>' +
       '</section>';
   }
 
+  function renderOverview() {
+    currentId = '__overview__';
+    history.replaceState(null, '', '#overview');
+
+    var groups = {};
+    var order = [];
+    LESSONS.forEach(function (l, idx) {
+      if (!groups[l.module]) {
+        groups[l.module] = { color: l.trackColor, items: [] };
+        order.push(l.module);
+      }
+      groups[l.module].items.push({ lesson: l, idx: idx });
+    });
+
+    var blocksHtml = order.map(function (modName) {
+      var grp = groups[modName];
+      var cards = grp.items.map(function (entry) {
+        var l = entry.lesson;
+        var num = String(entry.idx + 1).padStart(2, '0');
+        var isDone = doneSet.has(l.id);
+        return '<button type="button" class="ov-card" data-jump="' + l.id + '">' +
+          '<div class="ov-card-top">' +
+            '<span style="color:' + grp.color + ';font-weight:700;">DERS ' + num + ' · ⏱ ' + esc(l.duration) + '</span>' +
+            '<span>' +
+              (l.labType ? '<span style="color:var(--cyan);margin-right:0.35rem;">🧪 Lab</span>' : '') +
+              (isDone ? '<span style="color:var(--green);font-weight:700;">✓ Bitti</span>' : '<span>Başla →</span>') +
+            '</span>' +
+          '</div>' +
+          '<h4>' + esc(l.title.replace(/^\d+\.\s*/, '')) + '</h4>' +
+          '<p>' + esc(l.lead) + '</p>' +
+        '</button>';
+      }).join('');
+
+      return '<section class="section-card">' +
+        '<h2 style="display:flex;align-items:center;gap:0.5rem;">' +
+          '<span class="mod-dot" style="width:10px;height:10px;background:' + grp.color + '"></span>' +
+          esc(modName) +
+          '<span style="font-family:var(--mono);font-size:0.75rem;color:var(--text3);margin-left:auto;">' + grp.items.length + ' Ders</span>' +
+        '</h2>' +
+        '<div class="overview-grid">' + cards + '</div>' +
+      '</section>';
+    }).join('');
+
+    mainEl.innerHTML = buildRoadmapBanner() + blocksHtml;
+
+    mainEl.querySelectorAll('[data-jump]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        renderLesson(btn.getAttribute('data-jump'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    renderSidebar();
+    closeDrawer();
+  }
+
   function renderLesson(id) {
+    if (id === 'overview') {
+      renderOverview();
+      return;
+    }
     var idx = LESSONS.findIndex(function (l) { return l.id === id; });
     if (idx === -1) idx = 0;
     var lesson = LESSONS[idx];
@@ -106,26 +182,62 @@
 
     var whyHtml = (lesson.why && lesson.why.length)
       ? '<div class="why-box">' + lesson.why.map(function (w) {
-          return '<div class="why-card"><h4>' + w.k + '</h4><p>' + w.v + '</p></div>';
+          return '<div class="why-card"><h4>' + esc(w.k) + '</h4><p>' + esc(w.v) + '</p></div>';
         }).join('') + '</div>'
       : '';
 
     var sectionsHtml = (lesson.sections || []).map(function (sec) {
+      var diagramHtml = '';
+      if (sec.diagram && sec.diagram.length) {
+        diagramHtml = '<div class="diagram-box">' + sec.diagram.map(function (st, si) {
+          var arrow = si < sec.diagram.length - 1 ? '<span class="diag-arrow">→</span>' : '';
+          return '<div class="diag-step"><strong>' + esc(st.title) + '</strong><span>' + esc(st.desc) + '</span></div>' + arrow;
+        }).join('') + '</div>';
+      }
+
       var tableHtml = '';
       if (sec.table && sec.table.length) {
-        var head = sec.table[0].map(function (c) { return '<th>' + c + '</th>'; }).join('');
+        var head = sec.table[0].map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('');
         var rows = sec.table.slice(1).map(function (r) {
           return '<tr>' + r.map(function (c, i) { return '<td>' + (i === 0 ? '<code>' + esc(c) + '</code>' : esc(c)) + '</td>'; }).join('') + '</tr>';
         }).join('');
         tableHtml = '<div class="prop-table-wrap"><table class="prop-table"><thead><tr>' + head + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
       }
+
       var codeHtml = sec.code
         ? '<div class="code-block"><div class="code-head"><span>' + esc(sec.code.title) + '</span><button type="button" class="code-copy">Kopyala</button></div><pre>' + esc(sec.code.content) + '</pre></div>'
         : '';
+
+      var lineNotesHtml = '';
+      if (sec.lineNotes && sec.lineNotes.length) {
+        lineNotesHtml = '<div class="line-notes">' +
+          '<div class="line-notes-title">🔍 Kodda Her Satır Ne Yapar?</div>' +
+          '<ul>' + sec.lineNotes.map(function (note) { return '<li>' + note + '</li>'; }).join('') + '</ul>' +
+        '</div>';
+      }
+
+      var mistakesHtml = '';
+      if (sec.mistakes) {
+        var m = sec.mistakes;
+        mistakesHtml = '<div class="mistake-grid">' +
+          '<div class="mistake-card bad">' +
+            '<h4>' + esc(m.badTitle) + '</h4>' +
+            '<p>' + esc(m.badText) + '</p>' +
+            (m.badCode ? '<pre>' + esc(m.badCode) + '</pre>' : '') +
+          '</div>' +
+          '<div class="mistake-card good">' +
+            '<h4>' + esc(m.goodTitle) + '</h4>' +
+            '<p>' + esc(m.goodText) + '</p>' +
+            (m.goodCode ? '<pre>' + esc(m.goodCode) + '</pre>' : '') +
+          '</div>' +
+        '</div>';
+      }
+
       var calloutHtml = sec.callout
         ? '<div class="callout ' + (sec.callout.type || '') + '">' + sec.callout.text + '</div>'
         : '';
-      return '<section class="section-card"><h2>' + sec.heading + '</h2>' + sec.body + tableHtml + codeHtml + calloutHtml + '</section>';
+
+      return '<section class="section-card"><h2>' + esc(sec.heading) + '</h2>' + (sec.body || '') + diagramHtml + tableHtml + codeHtml + lineNotesHtml + mistakesHtml + calloutHtml + '</section>';
     }).join('');
 
     var labHtml = (lesson.labType && window.FS_LABS) ? window.FS_LABS.build(lesson.labType) : '';
@@ -151,12 +263,13 @@
       (idx === 0 ? buildRoadmapBanner() : '') +
       '<header class="lesson-header">' +
         '<div class="lesson-meta">' +
-          '<span class="meta-chip" style="border-color:' + lesson.trackColor + ';color:' + lesson.trackColor + ';">' + lesson.module + '</span>' +
+          '<span class="meta-chip" style="border-color:' + lesson.trackColor + ';color:' + lesson.trackColor + ';">' + esc(lesson.module) + '</span>' +
           '<span class="meta-chip">Ders ' + (idx + 1) + ' / ' + LESSONS.length + '</span>' +
-          '<span class="meta-chip">⏱ ' + lesson.duration + '</span>' +
+          '<span class="meta-chip">⏱ ' + esc(lesson.duration) + '</span>' +
+          (lesson.labType ? '<span class="meta-chip" style="color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,var(--border));">🧪 Canlı Laboratuvarlı Ders</span>' : '') +
         '</div>' +
-        '<h1 class="lesson-title">' + lesson.title + '</h1>' +
-        '<p class="lesson-lead">' + lesson.lead + '</p>' +
+        '<h1 class="lesson-title">' + esc(lesson.title) + '</h1>' +
+        '<p class="lesson-lead">' + esc(lesson.lead) + '</p>' +
       '</header>' +
       whyHtml +
       sectionsHtml +
@@ -259,6 +372,14 @@
       renderSidebar();
     });
   });
+
+  var roadmapBtn = document.getElementById('roadmapBtn');
+  if (roadmapBtn) {
+    roadmapBtn.addEventListener('click', function () {
+      renderOverview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 
   var menuToggle = document.getElementById('menuToggle');
   if (menuToggle) {

@@ -30,8 +30,9 @@
     <div class="topbar-actions">
       <div class="progress-pill" title="Müfredat ilerleme durumu">
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-        <span id="progressText">0 / 16 (%0)</span>
+        <span id="progressText">0 / 22 (%0)</span>
       </div>
+      <button type="button" class="tb-btn" id="roadmapBtn">🗺️ <span class="hide-sm">Tüm Müfredat</span></button>
       <button type="button" class="tb-btn" id="compareBtn">🔄 <span class="hide-sm">C# ↔ TS Sözlük</span></button>
       <button type="button" class="tb-btn" id="themeBtn" aria-label="Tema değiştir">☀️</button>
       <a href="/css/" class="tb-btn">🎨 <span class="hide-sm">CSS Lab</span></a>
@@ -46,13 +47,14 @@
       <div class="sidebar-top">
         <input type="search" id="lessonSearch" placeholder="Ara (LINQ, EF Core, MVC, RxJS, Guard)..." aria-label="Derslerde ara" />
         <div class="track-pills" id="trackPills">
-          <button type="button" class="track-pill active" data-track="all">Tümü</button>
+          <button type="button" class="track-pill active" data-track="all">Tümü (22)</button>
           <button type="button" class="track-pill" data-track="csharp">C#</button>
           <button type="button" class="track-pill" data-track="webapi">Web API</button>
           <button type="button" class="track-pill" data-track="mvc">MVC</button>
           <button type="button" class="track-pill" data-track="web">HTML/CSS</button>
           <button type="button" class="track-pill" data-track="ts">TS</button>
           <button type="button" class="track-pill" data-track="angular">Angular</button>
+          <button type="button" class="track-pill" data-track="ops">SQL &amp; Deploy</button>
           <button type="button" class="track-pill" data-track="capstone">Proje</button>
         </div>
       </div>

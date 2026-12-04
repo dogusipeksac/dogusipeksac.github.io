@@ -35,6 +35,7 @@
   --t-web: #f97316;
   --t-ts: #3b82f6;
   --t-ng: #ef4444;
+  --t-ops: #f59e0b;
   --t-cap: #10b981;
 }
 
@@ -347,6 +348,7 @@ a { color: inherit; }
 /* ===== MAIN CONTENT ===== */
 .main {
   flex: 1;
+  min-width: 0;
   margin-left: var(--sidebar-w);
   padding: 1.9rem clamp(1.1rem, 3.2vw, 3rem) 4rem;
   max-width: calc(1080px + var(--sidebar-w));
@@ -594,6 +596,192 @@ code {
 .callout.tip { border-left-color: var(--green); background: color-mix(in srgb, var(--green) 8%, var(--bg3)); }
 .callout.warn { border-left-color: var(--amber); background: color-mix(in srgb, var(--amber) 9%, var(--bg3)); }
 
+/* ===== ARCHITECTURE DIAGRAM ===== */
+.diagram-box {
+  margin-top: 0.9rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--bg2);
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.diag-step {
+  flex: 1 1 135px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 0.65rem 0.8rem;
+}
+
+.diag-step strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--cyan);
+  margin-bottom: 0.2rem;
+}
+
+.diag-step span {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--text2);
+  line-height: 1.45;
+}
+
+.diag-arrow {
+  color: var(--accent2);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+/* ===== LINE-BY-LINE CODE EXPLAINER ===== */
+.line-notes {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+}
+
+.line-notes-title {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent2);
+  margin-bottom: 0.55rem;
+}
+
+.line-notes ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.line-notes li {
+  font-size: 0.85rem;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ===== COMMON MISTAKES (WRONG vs RIGHT) ===== */
+.mistake-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.mistake-card {
+  min-width: 0;
+  border-radius: 12px;
+  padding: 0.95rem 1.05rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.mistake-card.bad {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.mistake-card.good {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.mistake-card h4 {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.mistake-card.bad h4 { color: #f87171; }
+.mistake-card.good h4 { color: #34d399; }
+
+.mistake-card pre {
+  margin-top: 0.45rem;
+  background: var(--code-bg);
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ===== OVERVIEW GRID ===== */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+.ov-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.18s, border-color 0.2s;
+}
+
+.ov-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+}
+
+.ov-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text3);
+}
+
+.ov-card h4 {
+  font-family: var(--display);
+  font-size: 0.96rem;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.ov-card p {
+  font-size: 0.8rem;
+  color: var(--text2);
+  line-height: 1.48;
+}
+
+.jwt-token-box {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  word-break: break-all;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  margin-bottom: 0.8rem;
+}
+.jwt-h { color: #f87171; }
+.jwt-p { color: #c084fc; }
+.jwt-s { color: #38bdf8; }
+
+@media (max-width: 720px) {
+  .mistake-grid { grid-template-columns: 1fr; }
+}
+
 /* ===== INTERACTIVE LABS ===== */
 .lab-card {
   background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 11%, var(--surface)), var(--surface));
@@ -694,6 +882,7 @@ code {
   grid-template-columns: 1fr 1fr;
   gap: 0.95rem;
 }
+.lab-grid-2 > * { min-width: 0; }
 
 .lab-box {
   background: var(--code-bg);

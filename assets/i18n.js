@@ -180,7 +180,7 @@ window.SITE_I18N = {
     toolCssName: 'CSS Eğitici & Canlı Laboratuvar',
     toolCss: 'A’dan Z’ye interaktif CSS rehberi: 16 ders, Box Model, Flexbox, Grid, Transform laboratuvarları, canlı kod editörü ve mini quizler.',
     toolFullstackName: 'Full-Stack Akademi (.NET & Angular)',
-    toolFullstack: 'C#, ASP.NET Web API, MVC, HTML/CSS, TypeScript ve Angular eğitim platformu: canlı API/LINQ/Razor/TS laboratuvarları ve uçtan uca gerçek proje.',
+    toolFullstack: '22 derin ders & 8 canlı lab: C#, ASP.NET Web API, EF Core, JWT, MVC, HTML/CSS, TypeScript, Angular Signals, SQL/Deploy ve uçtan uca gerçek proje.',
 
     /* YouTube */
     ytLabel: 'watch -n 1 · 06',
@@ -408,7 +408,7 @@ window.SITE_I18N = {
     toolCssName: 'CSS Interactive Guide & Lab',
     toolCss: 'Complete A-to-Z CSS course with 16 lessons, live Box Model, Flexbox, Grid & Transform labs, editable CSS playground, and quizzes.',
     toolFullstackName: 'Full-Stack Academy (.NET & Angular)',
-    toolFullstack: 'End-to-end C#, ASP.NET Web API, MVC, HTML/CSS, TypeScript & Angular guide with live API/LINQ/Razor/TS labs and a real interactive project.',
+    toolFullstack: '22 deep lessons & 8 live labs: C#, ASP.NET Web API, EF Core, JWT, MVC, HTML/CSS, TypeScript, Angular Signals, SQL/Deploy & an end-to-end real app.',
 
     /* YouTube */
     ytLabel: 'watch -n 1 · 06',
