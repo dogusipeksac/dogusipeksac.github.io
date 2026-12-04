@@ -153,7 +153,7 @@ window.SITE_I18N = {
     toolsLabel: './tools --free · 05',
     toolsTitle: 'Tarayıcı İçi Araçlar',
     toolsSub: 'Kayıt yok. Kurulum yok. Aç, kullan, indir — tamamı istemci tarafında çalışan 11 açık araç.',
-    toolFilterAll: 'Tümü (12)',
+    toolFilterAll: 'Tümü (13)',
     toolFilterStudio: 'Stüdyo & Tasarım',
     toolFilterBiz: 'İş & Üretim',
     toolFilterDev: 'Metin & Geliştirici',
@@ -179,6 +179,8 @@ window.SITE_I18N = {
     toolTemplateName: 'Dodoyla Eğlence · YA DA Stüdyosu',
     toolCssName: 'CSS Eğitici & Canlı Laboratuvar',
     toolCss: 'A’dan Z’ye interaktif CSS rehberi: 16 ders, Box Model, Flexbox, Grid, Transform laboratuvarları, canlı kod editörü ve mini quizler.',
+    toolFullstackName: 'Full-Stack Akademi (.NET & Angular)',
+    toolFullstack: 'C#, ASP.NET Web API, MVC, HTML/CSS, TypeScript ve Angular eğitim platformu: canlı API/LINQ/Razor/TS laboratuvarları ve uçtan uca gerçek proje.',
 
     /* YouTube */
     ytLabel: 'watch -n 1 · 06',
@@ -379,7 +381,7 @@ window.SITE_I18N = {
     toolsLabel: './tools --free · 05',
     toolsTitle: 'Browser Tools Suite',
     toolsSub: 'No sign-up. No install. Open, use, download — 11 client-side tools running right in your browser.',
-    toolFilterAll: 'All (12)',
+    toolFilterAll: 'All (13)',
     toolFilterStudio: 'Studio & Design',
     toolFilterBiz: 'Business & Ops',
     toolFilterDev: 'Text & Dev',
@@ -405,6 +407,8 @@ window.SITE_I18N = {
     toolTemplateName: 'Dodoyla Eğlence · OR Studio',
     toolCssName: 'CSS Interactive Guide & Lab',
     toolCss: 'Complete A-to-Z CSS course with 16 lessons, live Box Model, Flexbox, Grid & Transform labs, editable CSS playground, and quizzes.',
+    toolFullstackName: 'Full-Stack Academy (.NET & Angular)',
+    toolFullstack: 'End-to-end C#, ASP.NET Web API, MVC, HTML/CSS, TypeScript & Angular guide with live API/LINQ/Razor/TS labs and a real interactive project.',
 
     /* YouTube */
     ytLabel: 'watch -n 1 · 06',

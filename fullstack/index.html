@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Stack Akademi — C#, ASP.NET Web API, MVC, HTML/CSS, TypeScript &amp; Angular | Doğuş İpeksaç</title>
+  <meta name="description" content="Sıfırdan gerçek bir kurumsal projeye Full-Stack eğitici: C#, ASP.NET Core Web API, ASP.NET MVC, HTML5/CSS3, TypeScript, Angular ve canlı etkileşimli laboratuvarlar." />
+  <link rel="canonical" href="https://dogusipeksac.com/fullstack/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%237c3aed'/><text x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='monospace' font-weight='700' font-size='24'>FS</text></svg>" />
+  <meta name="theme-color" content="#09090f" />
+  <meta property="og:title" content="Full-Stack Akademi — C#, .NET Web API, MVC, HTML/CSS, TS &amp; Angular" />
+  <meta property="og:description" content="Kurumsal .NET + Angular full-stack eğitim müfredatı, canlı API/LINQ/Razor/TypeScript/Angular laboratuvarları ve uçtan uca gerçek proje!" />
+  <meta property="og:url" content="https://dogusipeksac.com/fullstack/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fullstack/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Müfredat menüsünü aç">☰</button>
+      <a href="/" class="brand">
+        <span>dogusipeksac</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-badge">FULL-STACK AKADEMİ</span>
+      </a>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="progress-pill" title="Müfredat ilerleme durumu">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0 / 16 (%0)</span>
+      </div>
+      <button type="button" class="tb-btn" id="compareBtn">🔄 <span class="hide-sm">C# ↔ TS Sözlük</span></button>
+      <button type="button" class="tb-btn" id="themeBtn" aria-label="Tema değiştir">☀️</button>
+      <a href="/css/" class="tb-btn">🎨 <span class="hide-sm">CSS Lab</span></a>
+      <a href="/" class="tb-btn">← <span class="hide-sm">Ana Sayfa</span></a>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Full-Stack Müfredatı">
+      <div class="sidebar-top">
+        <input type="search" id="lessonSearch" placeholder="Ara (LINQ, EF Core, MVC, RxJS, Guard)..." aria-label="Derslerde ara" />
+        <div class="track-pills" id="trackPills">
+          <button type="button" class="track-pill active" data-track="all">Tümü</button>
+          <button type="button" class="track-pill" data-track="csharp">C#</button>
+          <button type="button" class="track-pill" data-track="webapi">Web API</button>
+          <button type="button" class="track-pill" data-track="mvc">MVC</button>
+          <button type="button" class="track-pill" data-track="web">HTML/CSS</button>
+          <button type="button" class="track-pill" data-track="ts">TS</button>
+          <button type="button" class="track-pill" data-track="angular">Angular</button>
+          <button type="button" class="track-pill" data-track="capstone">Proje</button>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <main class="main" id="lessonMain"></main>
+  </div>
+
+  <!-- C# vs TypeScript & Full-Stack Reference Modal -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="compareTitle" style="font-family:var(--display);font-size:1.28rem;">🔄 C# ↔ TypeScript ↔ Angular Hızlı Karşılaştırma Sözlüğü</h2>
+        <button type="button" class="tb-btn" id="compareClose">✕ Kapat</button>
+      </div>
+      <p style="color:var(--text2);font-size:0.88rem;margin-bottom:0.85rem;">
+        C# ve .NET bilen bir geliştirici TypeScript &amp; Angular’a geçerken aynı kavramların iki taraftaki karşılıklarını burada tek bakışta görebilir:
+      </p>
+      <div id="compareTableHost"></div>
+    </div>
+  </div>
+
+  <script src="/fullstack/curriculum-backend.js"></script>
+  <script src="/fullstack/curriculum-frontend.js"></script>
+  <script src="/fullstack/labs.js"></script>
+  <script src="/fullstack/app.js"></script>
+</body>
+</html>
